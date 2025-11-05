@@ -1,0 +1,169 @@
+/* File Upload */
+.fileUpload {
+  background: var(--bg-secondary);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-xl);
+  margin-bottom: var(--spacing-xl);
+  border: 2px dashed var(--border-lime);
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.fileUpload::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+  transform: scaleX(0);
+  transition: transform var(--transition-base);
+}
+
+.fileUpload:hover {
+  border-color: var(--primary);
+  border-style: solid;
+  box-shadow: var(--shadow-lime);
+}
+
+.fileUpload:hover::before {
+  transform: scaleX(1);
+}
+
+.heading {
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.heading::before {
+  content: '📤';
+  font-size: 1.5rem;
+}
+
+.fileInput {
+  width: 100%;
+  padding: var(--spacing-lg);
+  border: 2px dashed var(--border-lime);
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.fileInput::file-selector-button {
+  padding: var(--spacing-sm) var(--spacing-md);
+  margin-right: var(--spacing-md);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.fileInput::file-selector-button:hover {
+  background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.fileInput:hover:not(:disabled) {
+  border-color: var(--primary);
+  border-style: solid;
+  background: var(--bg-secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.fileInput:focus {
+  outline: none;
+  border-color: var(--primary);
+  border-style: solid;
+  box-shadow: 0 0 0 3px rgba(50, 205, 50, 0.2);
+}
+
+.fileInput:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: var(--bg-primary);
+}
+
+.fileInfo {
+  margin-top: var(--spacing-md);
+  padding: var(--spacing-md);
+  background: rgba(50, 205, 50, 0.2);
+  border: 2px solid var(--primary);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.fileInfo::before {
+  content: '📄';
+  font-size: 1.25rem;
+}
+
+.uploading {
+  margin-top: var(--spacing-md);
+  padding: var(--spacing-md);
+  color: var(--primary);
+  font-weight: 500;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  background: rgba(50, 205, 50, 0.1);
+  border-radius: var(--radius-md);
+}
+
+.uploading::before {
+  content: '⏳';
+  font-size: 1.25rem;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .fileUpload {
+    padding: var(--spacing-lg);
+  }
+
+  .heading {
+    font-size: 1.25rem;
+  }
+
+  .fileInput {
+    padding: var(--spacing-md);
+  }
+}
