@@ -7,6 +7,7 @@ const FileList = ({ containerId }) => {
   const [files, setFiles] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [search, setSearch] = useState('');
 
   useEffect(() => {
     if (containerId) {
@@ -105,17 +106,35 @@ const FileList = ({ containerId }) => {
     return <div className={styles.selectContainer}>Please select a container to view files</div>;
   }
 
+  // filter files client-side using search
+  const filteredFiles = files.filter(f => {
+    if (!search) return true;
+    const q = search.toLowerCase();
+    return (f.fileName || '').toLowerCase().includes(q);
+  });
+
   if (loading) return <div className={styles.loading}>Loading files...</div>;
   if (error) return <div className={styles.error}>{error}</div>;
 
   return (
     <div className={styles.fileList}>
       <h3 className={styles.heading}>PDF Files</h3>
-      {files.length === 0 ? (
+
+      <div className={styles.searchWrapper}>
+        <input
+          type="search"
+          placeholder="Search files..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className={styles.search}
+        />
+      </div>
+
+      {filteredFiles.length === 0 ? (
         <p className={styles.noFiles}>No files in this container. Upload some PDF files!</p>
       ) : (
         <div className={styles.filesGrid}>
-          {files.map(file => (
+          {filteredFiles.map(file => (
             <div key={file.id} className={styles.fileCard}>
               <h4>{file.fileName}</h4>
               <p>Size: {(file.fileSize / 1024 / 1024).toFixed(2)} MB</p>

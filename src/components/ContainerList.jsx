@@ -7,6 +7,7 @@ const ContainerList = ({ onContainerSelect, onRefresh }) => {
   const [containers, setContainers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [search, setSearch] = useState('');
 
   useEffect(() => {
     loadContainers();
@@ -52,17 +53,35 @@ const ContainerList = ({ onContainerSelect, onRefresh }) => {
     }
   };
 
+  // filter client-side
+  const filteredContainers = containers.filter(c => {
+    if (!search) return true;
+    const q = search.toLowerCase();
+    return (c.name || '').toLowerCase().includes(q) || (c.description || '').toLowerCase().includes(q);
+  });
+
   if (loading) return <div className={styles.loading}>Loading containers...</div>;
   if (error) return <div className={styles.error}>{error}</div>;
 
   return (
     <div className={styles.containerList}>
       <h2 className={styles.heading}>Containers</h2>
-      {containers.length === 0 ? (
+
+      <div className={styles.searchWrapper}>
+        <input
+          type="search"
+          placeholder="Search containers..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className={styles.search}
+        />
+      </div>
+
+      {filteredContainers.length === 0 ? (
         <p className={styles.noContainers}>No containers found. Create your first container!</p>
       ) : (
         <div className={styles.containersGrid}>
-          {containers.map(container => (
+          {filteredContainers.map(container => (
             <div key={container.id} className={styles.containerCard}>
               <h3>{container.name || 'Unnamed Container'}</h3>
               <p>{container.description || 'No description'}</p>

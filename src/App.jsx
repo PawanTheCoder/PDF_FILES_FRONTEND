@@ -63,10 +63,12 @@ function Dashboard() {
       <div className="app-container">
         <div className="sidebar">
           <ContainerForm onContainerCreated={handleContainerCreated} />
+          <div className='ContainerList'>
           <ContainerList
             onContainerSelect={setSelectedContainer}
             onRefresh={refreshTrigger}
           />
+          </div>
         </div>
 
         <div className="main-content">

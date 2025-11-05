@@ -1,4 +1,5 @@
 /* Container List */
+
 .containerList {
   background: var(--bg-primary);
   padding: var(--spacing-xl);
@@ -7,8 +8,8 @@
   border: 2px solid var(--base-dark);
   display: flex;
   flex-direction: column;
-  height: 100%;
-  max-height: 800px;
+  height: 800px;
+  overflow-y: auto;
 }
 
 .heading {
@@ -48,6 +49,19 @@
   padding-right: var(--spacing-sm);
 }
 
+.searchWrapper {
+  margin: 0 0 var(--spacing-md) 0;
+}
+
+.search {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-lime);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
 .containerCard {
   background: var(--bg-primary);
   border: 2px solid var(--border-lime);

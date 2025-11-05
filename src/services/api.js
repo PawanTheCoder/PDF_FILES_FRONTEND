@@ -1,6 +1,9 @@
 import axios from 'axios';
 
-const API_BASE_URL = 'http://localhost:8080/api';
+// Use Vite environment variable when provided (set VITE_API_URL during build or runtime),
+// otherwise fall back to the local development API URL.
+// http://localhost:8080/api
+const API_BASE_URL = import.meta?.env?.VITE_API_URL || 'https://pdf-files-backend-3.onrender.com/api';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
